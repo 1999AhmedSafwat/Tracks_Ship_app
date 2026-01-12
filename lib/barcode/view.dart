@@ -1,13 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_zxing/flutter_zxing.dart';
 import 'package:flutter/material.dart';
 import 'dart:convert';
-import 'package:image_picker/image_picker.dart';
-import '../details/details.dart';
 import '../notification/notification.dart';
-
-
-
-
+import '../details/details.dart';
 
 class QRScannerPage extends StatefulWidget {
   const QRScannerPage({super.key});
@@ -17,8 +13,9 @@ class QRScannerPage extends StatefulWidget {
 }
 
 class _QRScanPageState extends State<QRScannerPage> {
-  String scannedData = '';
   bool isScanning = false;
+  bool isCameraActive = true;
+  Map<String, dynamic>? qrData;
 
   Map<String, dynamic>? parseQr(String code) {
     try {
@@ -34,54 +31,8 @@ class _QRScanPageState extends State<QRScannerPage> {
     } catch (_) {
       return null;
     }
-    return null;
-  }
-  //
-  // Future<void> scanQR() async {
-  //   if (isScanning) return;
-  //
-  //   setState(() => isScanning = true);
-  //
-  //   final picker = ImagePicker();
-  //   final image = await picker.pickImage(source: ImageSource.camera);
-  //
-  //   if (image == null) {
-  //     setState(() => isScanning = false);
-  //     return;
-  //   }
 
-    // final String? result = await decodeImage(image.path);
-    // final code = result ?? '';
-    //
-    // if (code.isEmpty) {
-    //   _showError();
-    //   setState(() => isScanning = false);
-    //   return;
-    // }
-  //
-  //
-  //   if (qrData != null) {
-  //     setState(() {
-  //       scannedData = code;
-  //       isScanning = false;
-  //     });
-  //
-  //     Navigator.push(
-  //       context,
-  //       MaterialPageRoute(
-  //         builder: (context) => DetailsView(
-  //           plate_number: qrData['plate_number'],
-  //           plate_letters: qrData['plate_letters'],
-  //           brand: qrData['brand'],
-  //           color: qrData['color'],
-  //         ),
-  //       ),
-  //     );
-  //   } else {
-  //     _showError();
-  //     setState(() => isScanning = false);
-  //   }
-  // }
+  }
 
   void _showError() {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -100,7 +51,7 @@ class _QRScanPageState extends State<QRScannerPage> {
     return Scaffold(
       backgroundColor: scheme.primary,
       appBar: AppBar(
-        title: const Text('Scan QR code', style: TextStyle(color: Colors.white)),
+        title: const Text('Scan QR code', style: TextStyle(color: Colors.white)).tr(),
         centerTitle: true,
         backgroundColor: scheme.primary,
         actions: [
@@ -115,12 +66,62 @@ class _QRScanPageState extends State<QRScannerPage> {
           ),
         ],
       ),
-      body:
-      ReaderWidget(
-        onScan: (result) async {
-          // Do something with the result
-          debugPrint(result.toString());
-        },
+      body: Stack(
+        children: [
+          ReaderWidget(
+            showGallery: false,
+            scanDelay: Duration(milliseconds: 100),
+            showToggleCamera: false,
+            onScan: (result) async {
+              if (isScanning) return;
+              setState(() => isScanning = true);
+
+              qrData = parseQr(result as String);
+
+              if (qrData != null) {
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailsView(
+                      // plate_number: qrData!['plate_number'],
+                      // plate_letters: qrData!['plate_letters'],
+                      // brand: qrData!['brand'],
+                      // color: qrData!['color'],
+                    ),
+                  ),
+                );
+              } else {
+
+                _showError();
+              }
+
+              setState(() => isScanning = false);
+            },
+          ),
+
+
+          if (isCameraActive)
+            Positioned(
+              bottom: 20,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+
+                  child: const Text(
+                    'Scanning...',
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ).tr(),
+                ),
+              ),
+            )
+        ],
       ),
     );
   }

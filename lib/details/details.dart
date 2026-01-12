@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../barcode/view.dart';
@@ -5,18 +6,7 @@ import '../utils/images.dart';
 import '../navigator/navigator.dart';
 
 class DetailsView extends StatelessWidget {
-  final String plate_number;
-  final String plate_letters;
-  final String brand;
-  final String color;
-
-  const DetailsView({
-    super.key,
-    required this.plate_number,
-    required this.plate_letters,
-    required this.brand,
-    required this.color,
-  });
+  const DetailsView({super.key});
 
 
   @override
@@ -28,10 +18,10 @@ class DetailsView extends StatelessWidget {
         backgroundColor: scheme.primary,
         centerTitle: true,
         title: Text(
-          brand,
+          "Details",
           style: TextStyle(
               fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white),
-        ),
+        ).tr(),
         actions: [
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -73,27 +63,30 @@ class DetailsView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8)),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        "Your Truck Here!",
-                        style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                            color: Colors.white),
-                      ),
-                      SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        "Shipping Code: XXXJOIW225626",
-                        style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 10,
-                            color: Colors.white.withOpacity(0.60)),
-                      ),
-                    ],
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Your Truck Here!",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              color: Colors.white),
+                        ).tr(),
+                        SizedBox(
+                          height: 4,
+                        ),Row(children: [
+                          Text( "Shipping Code :",
+                          style: TextStyle(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 10,
+                              color: Colors.white.withOpacity(0.60)),
+                          ).tr(),
+                          Text("XXXJOIW225626",style: TextStyle(fontSize: 10,fontWeight: FontWeight.w400,   color: Colors.white.withOpacity(0.60)),)],)
+
+                      ],
+                    ),
                   ),
                 ),
               ),),
@@ -110,7 +103,7 @@ class DetailsView extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
-                )),
+                ).tr()),
                 GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -125,7 +118,7 @@ class DetailsView extends StatelessWidget {
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Color(0xffff6666)),
-                    )),
+                    ).tr()),
                 SizedBox(
                   width: 4,
                 ),
@@ -144,14 +137,14 @@ class DetailsView extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
-                )),
+                ).tr()),
                 Text(
                   "Truck Plate Number",
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
-                ),
+                ).tr(),
                 SizedBox(
                   width: 4,
                 ),
@@ -189,19 +182,19 @@ class DetailsView extends StatelessWidget {
               children: [
                 Expanded(
                     child: Text(
-                  "Truck Manufacturer",
+                  "Truck Color",
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
-                )),
+                ).tr()),
                 Text(
                   "Truck Plate Letter",
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                   ),
-                ),
+                ).tr(),
                 SizedBox(
                   width: 4,
                 ),
@@ -239,7 +232,7 @@ class DetailsView extends StatelessWidget {
             Text(
               "Trip Status-",
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
-            ),
+            ).tr(),
             Row(
               children: [
                 Column(
@@ -272,7 +265,7 @@ class DetailsView extends StatelessWidget {
                       "Successfully  Received",
                       style:
                           TextStyle(fontWeight: FontWeight.w500, fontSize: 14),
-                    ),
+                    ).tr(),
                     SizedBox(
                       height: 2,
                     ),

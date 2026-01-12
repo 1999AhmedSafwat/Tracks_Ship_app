@@ -1,17 +1,271 @@
+import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:restart_app/restart_app.dart';
+import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:architecture/home/homeLeader/shipping_history_item.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../api/apiView.dart';
+import '../../details/details.dart';
+import '../../menu/menu.dart';
 import '../../notification/notification.dart';
+import '../../setting/setting.dart';
 import '../../utils/images.dart';
 
-class HomeLeaderView extends StatelessWidget {
-  const HomeLeaderView({super.key});
+
+
+class HomeLeaderView extends StatefulWidget {
+
+
+
+
+  const HomeLeaderView({super.key, });
+
+  @override
+  State<HomeLeaderView> createState() => _HomeLeaderViewState();
+}
+
+class _HomeLeaderViewState extends State<HomeLeaderView> {
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
+      drawer: Drawer(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: 40,
+                ),
+                GestureDetector(onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => setting(),));
+                },
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 36,
+                        width: 36,
+                        decoration: BoxDecoration(shape: BoxShape.circle),
+                        child: Image.asset("assets/images/Setting.png"),
+                      ),
+                      SizedBox(
+                        width: 18,
+                      ),
+                      Text(
+                        "setting".tr(),
+                        style:
+                            TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 18,
+                ),
+                GestureDetector(onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => DetailsView(),));
+                },
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 36,
+                        width: 36,
+                        decoration: BoxDecoration(shape: BoxShape.circle),
+                        child: Image.asset("assets/images/iconcar.png"),
+                      ),
+                      SizedBox(
+                        width: 18,
+                      ),
+                      Text(
+                        "Details".tr(),
+                        style:
+                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                      )
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 18,
+                ),
+                GestureDetector(onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationView(),));
+                },
+                  child: Row(
+                    children: [
+                      Container(
+                        height: 36,
+                        width: 36,
+                        decoration: BoxDecoration(shape: BoxShape.circle),
+                        child: Image.asset("assets/images/notification.png"),
+                      ),
+                      SizedBox(
+                        width: 18,
+                      ),
+                      Text(
+                        "Notification".tr(),
+                        style:
+                            TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                      )
+                    ],
+                  ),
+                ),SizedBox(height: 18,),
+                Row(
+                  children: [
+                    Container(
+                      height: 36,
+                      width: 36,
+                      decoration: BoxDecoration(shape: BoxShape.circle),
+                      child: Image.asset("assets/images/ball.png"),
+                    ),
+                    SizedBox(
+                      width: 18,
+                    ),
+
+
+
+
+
+                    Text(
+                      "Language",
+                      style:
+                      TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                    ).tr(),
+                    SizedBox(width: 33,),
+                    GestureDetector(onTap:(){
+                      context.setLocale(Locale("en"));
+                      Restart.restartApp();
+                      } ,
+                        child: Text("English",)),
+
+SizedBox(width: 20,),
+                    GestureDetector(onTap:(){
+                      context.setLocale(Locale("ar"));
+                      Restart.restartApp();
+                    } ,
+                        child: Text("arabic",).tr()),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  ],
+                ),
+
+               SizedBox(height: 15,),
+
+
+
+                Row(
+                  children: [
+                    Container(
+                      height: 36,
+                      width: 36,
+                      decoration: BoxDecoration(shape: BoxShape.circle),
+                      child: Image.asset("assets/images/Vector (2).png"),
+                    ),
+                    SizedBox(
+                      width: 18,
+                    ),
+                    Text(
+                      "Dark Mode",
+                      style:
+                      TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                    ).tr(),SizedBox(width: 55,),
+
+                    ValueListenableBuilder<AdaptiveThemeMode>(
+                      valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
+                      builder: (context, mode, _) {
+                        final isDark = mode == AdaptiveThemeMode.dark;
+
+                        return Switch(
+                          value: isDark,
+                          onChanged: (value) {
+                            if (value) {
+                              AdaptiveTheme.of(context).setDark();
+                            } else {
+                              AdaptiveTheme.of(context).setLight();
+                            }
+                          },
+                          activeTrackColor: Colors.green,
+                          inactiveTrackColor: Color(0xff2490A9),
+                          activeColor: Colors.white,
+                          inactiveThumbColor: Colors.white,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+
+
+
+
+
+
+               SizedBox(height: 250,),
+                GestureDetector( onTap: () {
+          if (Platform.isAndroid) {
+          SystemNavigator.pop();
+          } else if (Platform.isIOS) {
+          exit(0);
+          }
+          },
+                  child: Container(
+                    height: 50,
+                    width: 150,
+                    decoration: BoxDecoration(
+                        color: Color(0xffFEE9E5),
+                        borderRadius: BorderRadius.circular(16)),child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            children: [
+                              Image.asset("assets/images/logout.png"),
+                              SizedBox(width: 12,),
+                              Text("Log out".tr(),style: TextStyle(fontSize: 14,fontWeight:FontWeight.w600,color: Colors.red),),
+
+                            ],),
+                        ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) {
           return [
@@ -30,13 +284,22 @@ class HomeLeaderView extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   fontSize: 18,
                 ),
-              ),
-              leading: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Image.asset(
-                  Images.logo,
-                  fit: BoxFit.contain,
-                ),
+              ).tr(),
+              leading: Builder(
+                builder: (context) {
+                  return GestureDetector(
+                    onTap: () {
+                      Scaffold.of(context).openDrawer();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Image.asset(
+                        Images.logo,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  );
+                },
               ),
               actions: [
                 IconButton(
@@ -66,7 +329,7 @@ class HomeLeaderView extends StatelessWidget {
                             fontSize: 24,
                             fontWeight: FontWeight.w600,
                           ),
-                        ),
+                        ).tr(),
                         const SizedBox(height: 8),
                         const Text(
                           "Enter your parcel tracking number to track your truck live",
@@ -75,7 +338,7 @@ class HomeLeaderView extends StatelessWidget {
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
                           ),
-                        ),
+                        ).tr(),
                         const SizedBox(height: 16),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -83,16 +346,16 @@ class HomeLeaderView extends StatelessWidget {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.search,
                               ),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                               Expanded(
-                                child: TextField(
+                                child:  TextField(keyboardType: TextInputType.number,
                                   decoration: InputDecoration(
-                                    hintText: "Tracking number",
+                                    hintText: "Tracking number".tr(),
                                     border: InputBorder.none,
                                   ),
                                 ),
@@ -119,17 +382,17 @@ class HomeLeaderView extends StatelessWidget {
           },
           itemBuilder: (context, index) {
             if (index == 0) {
-              return const Column(
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 20),
-                  Text(
+                  const SizedBox(height: 20),
+                  const Text(
                     "Shipping History",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                  ),
-                  SizedBox(height: 16),
-                  Divider(),
-                  SizedBox(height: 16),
+                  ).tr(),
+                  const SizedBox(height: 16),
+                  const Divider(),
+                  const SizedBox(height: 16),
                 ],
               );
             }

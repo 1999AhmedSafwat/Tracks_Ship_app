@@ -1,8 +1,8 @@
-import 'package:architecture/setting/setting.dart';
 import 'package:flutter/material.dart';
-
+import '../api/apiView.dart';
 import '../barcode/view.dart';
 import '../home/homeLeader/homeLeader.dart';
+import '../menu/menu.dart';
 
 
 class NavigatorView extends StatefulWidget {
@@ -13,10 +13,11 @@ class NavigatorView extends StatefulWidget {
 }
 class _NavigatorViewState extends State<NavigatorView> {
   int currentIndex = 0;
+  Apiview api = const Apiview();
 
   List<Widget> pages = [
     const HomeLeaderView(),
-    const SettingView()
+    const MenuView()
   ];
 
   @override
@@ -76,7 +77,7 @@ class _NavigatorViewState extends State<NavigatorView> {
                 },
               ),
               IconButton(
-                icon: Icon(Icons.settings,
+                icon: Icon(Icons.menu,
                     color: currentIndex == 1 ? scheme.primary : Colors.grey),
                 onPressed: () {
                   setState(() {
