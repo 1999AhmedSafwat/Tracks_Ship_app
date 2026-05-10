@@ -70,31 +70,9 @@ class _HomeLeaderViewState extends State<HomeLeaderView> {
                 SizedBox(
                   height: 18,
                 ),
-                GestureDetector(onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => DetailsView(),));
-                },
-                  child: Row(
-                    children: [
-                      Container(
-                        height: 36,
-                        width: 36,
-                        decoration: BoxDecoration(shape: BoxShape.circle),
-                        child: Image.asset("assets/images/iconcar.png"),
-                      ),
-                      SizedBox(
-                        width: 18,
-                      ),
-                      Text(
-                        "Details".tr(),
-                        style:
-                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-                      )
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 18,
-                ),
+
+
+
                 GestureDetector(onTap: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationView(),));
                 },

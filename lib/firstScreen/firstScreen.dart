@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../barcode/view.dart';
+import '../camira/view.dart';
 
 class Firstscreen extends StatelessWidget {
   const Firstscreen({super.key});
@@ -20,7 +21,7 @@ class Firstscreen extends StatelessWidget {
               height: 20,
             ),
             GestureDetector(onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => QRScannerPage(),));
+              Navigator.push(context, MaterialPageRoute(builder: (context) => QrScannerView(),));
             },
               child: Container(
                 height: 50,

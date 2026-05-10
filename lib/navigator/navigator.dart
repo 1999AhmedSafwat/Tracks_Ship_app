@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../api/apiView.dart';
 import '../barcode/view.dart';
+import '../camira/view.dart';
 import '../home/homeLeader/homeLeader.dart';
 import '../menu/menu.dart';
 
@@ -31,7 +32,7 @@ class _NavigatorViewState extends State<NavigatorView> {
       floatingActionButton: GestureDetector(
         onTap: () {
           Navigator.push(context,
-            MaterialPageRoute(builder: (context) => QRScannerPage()),
+            MaterialPageRoute(builder: (context) => QrScannerView()),
           );
         },
         child: Container(

@@ -2,12 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../barcode/view.dart';
+import '../camira/view.dart';
 import '../utils/images.dart';
 import '../navigator/navigator.dart';
 
 class DetailsView extends StatelessWidget {
-  const DetailsView({super.key});
-
+  const DetailsView({super.key, 
+  required this.qrData});
+  final Map<String, dynamic> qrData;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +111,7 @@ class DetailsView extends StatelessWidget {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => QRScannerPage(),
+                            builder: (context) => QrScannerView(),
                           ));
                     },
                     child: Text(
@@ -157,14 +159,14 @@ class DetailsView extends StatelessWidget {
               children: [
                 Expanded(
                     child: Text(
-                  "Mercedes-Benz",
+                  "${qrData['brand']}",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 )),
                 Text(
-                  "7282",
+                  "${qrData['plate_number']}",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -208,14 +210,14 @@ class DetailsView extends StatelessWidget {
               children: [
                 Expanded(
                     child: Text(
-                  "Blue",
+            ' ${qrData['color']}',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 )),
                 Text(
-                  "ASDT",
+                  ' ${qrData['plate_letters']}',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
